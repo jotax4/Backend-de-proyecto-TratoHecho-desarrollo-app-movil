@@ -3,6 +3,7 @@ package com.example.demo.controller
 import com.example.demo.model.Cotizacion
 import com.example.demo.repository.CotizacionRepository
 import org.springframework.http.ResponseEntity
+import org.springframework.transaction.annotation.Transactional
 import org.springframework.web.bind.annotation.*
 
 @RestController
@@ -36,12 +37,11 @@ class CotizacionController(private val repository: CotizacionRepository) {
     }
 
     @DeleteMapping("/{id}")
+    @Transactional
     fun eliminar(@PathVariable id: Long): ResponseEntity<Void> {
-        return if (repository.existsById(id)) {
+        if (repository.existsById(id)) {
             repository.deleteById(id)
-            ResponseEntity.noContent().build()
-        } else {
-            ResponseEntity.notFound().build()
         }
+        return ResponseEntity.noContent().build()
     }
 }
